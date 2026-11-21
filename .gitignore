@@ -1,24 +1,47 @@
-# build output
+# ===== ビルドで自動生成されるもの =====
 dist/
-# generated types
 .astro/
 
-# dependencies
+# ===== インストールしたパッケージ =====
 node_modules/
 
-# logs
+# ===== ログ =====
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
-# environment variables
+# ===== 秘密の情報（環境変数・鍵） =====
 .env
-.env.production
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
 
-# macOS-specific files
+# ===== Google Apps Script（clasp）の認証情報 =====
+.clasprc.json
+
+# ===== 公開・ホスティング用ツールが作るフォルダ =====
+.netlify/
+.vercel/
+.wrangler/
+.firebase/
+
+# ===== キャッシュ・テスト結果 =====
+.cache/
+.eslintcache
+coverage/
+
+# ===== macOSが自動で作るファイル =====
 .DS_Store
+._*
 
-# jetbrains setting folder
+# ===== エディタの個人設定 =====
 .idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+*.swp
