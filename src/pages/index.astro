@@ -1,16 +1,101 @@
 ---
+// 仮公開用の「準備中」ページ（本番のHPができたら差し替える）
+const year = new Date().getFullYear();
 ---
 
 <html lang="ja">
 	<head>
 		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>ひとつむぎ</title>
+		<meta name="description" content="ひとつむぎのホームページは、ただいま公開準備中です。" />
+		<style>
+			:root {
+				--kinari: #f7f3e8; /* 生成り色 */
+				--ink: #34433a; /* 文字色（深い緑がかった墨色） */
+				--tensan: #8fb383; /* 天蚕の糸の淡い緑 */
+				--muted: #6b7a70;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+			}
+			body {
+				display: flex;
+				flex-direction: column;
+				min-height: 100vh;
+				background: var(--kinari);
+				color: var(--ink);
+				font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+				line-height: 1.9;
+				-webkit-font-smoothing: antialiased;
+			}
+			main {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				padding: 3rem 1.5rem;
+				text-align: center;
+			}
+			.thread {
+				width: min(220px, 60vw);
+				height: auto;
+				margin-bottom: 2rem;
+			}
+			h1 {
+				margin: 0;
+				font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+				font-weight: 600;
+				font-size: clamp(2.2rem, 8vw, 3.2rem);
+				letter-spacing: 0.15em;
+			}
+			.romaji {
+				margin: 0.25rem 0 2.5rem;
+				color: var(--muted);
+				font-size: 0.95rem;
+				letter-spacing: 0.3em;
+			}
+			.message {
+				margin: 0;
+				font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+			}
+			.message span {
+				display: inline-block; /* 狭い画面では言葉の区切りで折り返す */
+			}
+			footer {
+				padding: 1.5rem;
+				text-align: center;
+				color: var(--muted);
+				font-size: 0.8rem;
+			}
+		</style>
 	</head>
 	<body>
-		<h1>ひとつむぎ</h1>
+		<main>
+			<svg class="thread" viewBox="0 0 220 40" aria-hidden="true">
+				<path
+					d="M5 20 C 40 2, 70 38, 110 20 S 180 2, 215 20"
+					fill="none"
+					stroke="var(--tensan)"
+					stroke-width="2.5"
+					stroke-linecap="round"
+				/>
+			</svg>
+			<h1>ひとつむぎ</h1>
+			<p class="romaji">hitotsumugi</p>
+			<p class="message">
+				<span>只今、</span><span>ホームページの</span><span>公開準備を</span><span>進めております。</span><br />
+				<span>公開まで</span><span>今しばらく</span><span>お待ちください。</span>
+			</p>
+		</main>
+		<footer>&copy; {year} ひとつむぎ</footer>
 	</body>
 </html>
